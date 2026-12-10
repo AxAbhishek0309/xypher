@@ -10,33 +10,156 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppRepositoriesRouteImport } from './routes/app.repositories'
+import { Route as AppScansRouteImport } from './routes/app.scans'
+import { Route as AppSettingsRouteImport } from './routes/app.settings'
+import { Route as AppExplorerScanIdRouteImport } from './routes/app.explorer.$scanId'
+import { Route as AppRepositoriesIndexRouteImport } from './routes/app.repositories.index'
+import { Route as AppRepositoriesIdRouteImport } from './routes/app.repositories.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRepositoriesRoute = AppRepositoriesRouteImport.update({
+  id: '/repositories',
+  path: '/repositories',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppScansRoute = AppScansRouteImport.update({
+  id: '/scans',
+  path: '/scans',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExplorerScanIdRoute = AppExplorerScanIdRouteImport.update({
+  id: '/explorer/$scanId',
+  path: '/explorer/$scanId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRepositoriesIndexRoute = AppRepositoriesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRepositoriesRoute,
+} as any)
+const AppRepositoriesIdRoute = AppRepositoriesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AppRepositoriesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/app/repositories': typeof AppRepositoriesRouteWithChildren
+  '/app/scans': typeof AppScansRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/': typeof AppIndexRoute
+  '/app/explorer/$scanId': typeof AppExplorerScanIdRoute
+  '/app/repositories/$id': typeof AppRepositoriesIdRoute
+  '/app/repositories/': typeof AppRepositoriesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/app/scans': typeof AppScansRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app': typeof AppIndexRoute
+  '/app/explorer/$scanId': typeof AppExplorerScanIdRoute
+  '/app/repositories/$id': typeof AppRepositoriesIdRoute
+  '/app/repositories': typeof AppRepositoriesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/app/repositories': typeof AppRepositoriesRouteWithChildren
+  '/app/scans': typeof AppScansRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/': typeof AppIndexRoute
+  '/app/explorer/$scanId': typeof AppExplorerScanIdRoute
+  '/app/repositories/$id': typeof AppRepositoriesIdRoute
+  '/app/repositories/': typeof AppRepositoriesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/login'
+    | '/register'
+    | '/app/repositories'
+    | '/app/scans'
+    | '/app/settings'
+    | '/app/'
+    | '/app/explorer/$scanId'
+    | '/app/repositories/$id'
+    | '/app/repositories/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/app/scans'
+    | '/app/settings'
+    | '/app'
+    | '/app/explorer/$scanId'
+    | '/app/repositories/$id'
+    | '/app/repositories'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/login'
+    | '/register'
+    | '/app/repositories'
+    | '/app/scans'
+    | '/app/settings'
+    | '/app/'
+    | '/app/explorer/$scanId'
+    | '/app/repositories/$id'
+    | '/app/repositories/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +171,116 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/repositories': {
+      id: '/app/repositories'
+      path: '/repositories'
+      fullPath: '/app/repositories'
+      preLoaderRoute: typeof AppRepositoriesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/scans': {
+      id: '/app/scans'
+      path: '/scans'
+      fullPath: '/app/scans'
+      preLoaderRoute: typeof AppScansRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/settings': {
+      id: '/app/settings'
+      path: '/settings'
+      fullPath: '/app/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/explorer/$scanId': {
+      id: '/app/explorer/$scanId'
+      path: '/explorer/$scanId'
+      fullPath: '/app/explorer/$scanId'
+      preLoaderRoute: typeof AppExplorerScanIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/repositories/': {
+      id: '/app/repositories/'
+      path: '/'
+      fullPath: '/app/repositories/'
+      preLoaderRoute: typeof AppRepositoriesIndexRouteImport
+      parentRoute: typeof AppRepositoriesRoute
+    }
+    '/app/repositories/$id': {
+      id: '/app/repositories/$id'
+      path: '/$id'
+      fullPath: '/app/repositories/$id'
+      preLoaderRoute: typeof AppRepositoriesIdRouteImport
+      parentRoute: typeof AppRepositoriesRoute
+    }
   }
 }
 
+interface AppRepositoriesRouteChildren {
+  AppRepositoriesIdRoute: typeof AppRepositoriesIdRoute
+  AppRepositoriesIndexRoute: typeof AppRepositoriesIndexRoute
+}
+
+const AppRepositoriesRouteChildren: AppRepositoriesRouteChildren = {
+  AppRepositoriesIdRoute: AppRepositoriesIdRoute,
+  AppRepositoriesIndexRoute: AppRepositoriesIndexRoute,
+}
+
+const AppRepositoriesRouteWithChildren = AppRepositoriesRoute._addFileChildren(
+  AppRepositoriesRouteChildren,
+)
+
+interface AppRouteChildren {
+  AppRepositoriesRoute: typeof AppRepositoriesRouteWithChildren
+  AppScansRoute: typeof AppScansRoute
+  AppSettingsRoute: typeof AppSettingsRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppExplorerScanIdRoute: typeof AppExplorerScanIdRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppRepositoriesRoute: AppRepositoriesRouteWithChildren,
+  AppScansRoute: AppScansRoute,
+  AppSettingsRoute: AppSettingsRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppExplorerScanIdRoute: AppExplorerScanIdRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

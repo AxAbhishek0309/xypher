@@ -1,0 +1,21 @@
+export const repositories = [
+ {id:'repolens',name:'repolens-web',owner:'acme',description:'The frontend powering our codebase intelligence platform.',language:'TypeScript',branch:'main',files:248,dependencies:684,cycles:3,health:92,scan:'2 minutes ago',commit:'a3f8c21'},
+ {id:'design-system',name:'design-system',owner:'acme',description:'Shared components, design tokens, and accessible UI primitives.',language:'TypeScript',branch:'main',files:186,dependencies:412,cycles:0,health:100,scan:'1 hour ago',commit:'b72e19a'},
+ {id:'api-gateway',name:'api-gateway',owner:'acme',description:'Core REST API services and authentication middleware.',language:'JavaScript',branch:'develop',files:124,dependencies:326,cycles:2,health:86,scan:'3 hours ago',commit:'c14d82f'},
+ {id:'docs',name:'documentation',owner:'acme',description:'Developer documentation and product guides.',language:'JavaScript',branch:'main',files:82,dependencies:146,cycles:0,health:100,scan:'Yesterday',commit:'e97f2b1'},
+];
+export const scans = [
+ {id:'scan-001',repo:'repolens-web',time:'Today, 10:42 AM',commit:'a3f8c21',files:248,dependencies:684,cycles:3,duration:'12.4s',status:'Completed'},
+ {id:'scan-002',repo:'design-system',time:'Today, 9:38 AM',commit:'b72e19a',files:186,dependencies:412,cycles:0,duration:'8.2s',status:'Completed'},
+ {id:'scan-003',repo:'repolens-web',time:'Yesterday, 4:12 PM',commit:'82e0b64',files:241,dependencies:662,cycles:4,duration:'11.8s',status:'Completed'},
+ {id:'scan-004',repo:'api-gateway',time:'Today, 8:05 AM',commit:'c14d82f',files:124,dependencies:326,cycles:2,duration:'6.9s',status:'Completed'},
+ {id:'scan-005',repo:'repolens-web',time:'Dec 8, 11:20 AM',commit:'7bc931e',files:237,dependencies:649,cycles:4,duration:'11.2s',status:'Completed'},
+];
+export const activity = [{day:'Dec 4',files:208,dependencies:548},{day:'Dec 5',files:220,dependencies:576},{day:'Dec 6',files:224,dependencies:569},{day:'Dec 7',files:237,dependencies:649},{day:'Dec 8',files:241,dependencies:662},{day:'Dec 9',files:243,dependencies:672},{day:'Dec 10',files:248,dependencies:684}];
+const definitions = [
+ ['main','main.jsx','entry','src'],['app','App.jsx','entry','src'],['router','Router.jsx','configuration','src'],['dashboard','Dashboard.jsx','page','src/pages'],['repositories','Repositories.jsx','page','src/pages'],['explorer','Explorer.jsx','page','src/pages'],['analytics','Analytics.jsx','component','src/components'],['sidebar','Sidebar.jsx','component','src/components'],['header','Header.jsx','component','src/components'],['repo-card','RepositoryCard.jsx','component','src/components'],['graph','DependencyGraph.jsx','component','src/components'],['metrics','Metrics.jsx','component','src/components'],['repository-service','repositoryService.js','service','src/services'],['scan-service','scanService.js','service','src/services'],['api','api.js','service','src/services'],['auth','useAuth.js','utility','src/hooks'],['format','format.js','utility','src/utils'],['constants','constants.js','configuration','src/config'],['button','Button.jsx','component','src/components/ui'],['store','store.js','utility','src/store']
+];
+export const graphNodes = definitions.map(([id,label,type,folder])=>({id,type:'file',position:{x:0,y:0},data:{label,category:type,folder}}));
+const links = [['main','app'],['app','router'],['app','sidebar'],['app','header'],['router','dashboard'],['router','repositories'],['router','explorer'],['dashboard','analytics'],['analytics','app'],['dashboard','metrics'],['dashboard','scan-service'],['repositories','repo-card'],['repositories','repository-service'],['explorer','graph'],['explorer','scan-service'],['graph','store'],['repo-card','button'],['sidebar','button'],['header','auth'],['repository-service','api'],['scan-service','api'],['api','constants'],['api','auth'],['auth','store'],['store','auth'],['metrics','format'],['analytics','format'],['repo-card','format'],['graph','constants']];
+export const graphEdges = links.map(([source,target],i)=>({id:`edge-${i}`,source,target,type:'smoothstep'}));
+export const cycleGroups = [{id:'cycle-1',nodes:['app','router','dashboard','analytics'],severity:'High'},{id:'cycle-2',nodes:['auth','store'],severity:'Medium'}];

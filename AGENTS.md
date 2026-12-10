@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep TanStack Start and typed file-route wrappers; write feature UI and mock adapters in JavaScript/JSX so the requested frontend style fits the managed framework.
+- Keep demo state in the root DemoProvider and isolate mock repository, scan, and graph operations in src/services; this enables a later Express API integration without pretending GitHub or authentication is live.
+- Use React Flow with Dagre layout for dependency visualizations; graph state and selection belong to the graph feature, not route loaders.
+- Express all visual roles in src/styles.css semantic tokens and reuse shadcn controls to maintain a consistent interface.
