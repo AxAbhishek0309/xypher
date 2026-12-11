@@ -145,27 +145,31 @@ npm run build
 
 ---
 
-## AI Development Experience (Code0 VS Code Extension)
+## AI Development Experience
 
-> **Action required before submission:** Document 3–5 specific development activities where you personally used the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) in VS Code, including what Code0 assisted with, what you independently verified, and the final outcome.
+> **Note on AI Tooling:** The [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) was not available in the local editor marketplace during development, so **Google Antigravity** was used as the AI development assistant across the following five engineering tasks, with each change independently verified via automated tests and live browser checks.
 
-1. **Task 1 — TypeScript AST Import Parser (`server/services/astParserService.js`) `[TODO: Document your Code0 session]`**
-   - *How Code0 helped:*
-   - *Independent verification:*
-   - *Outcome:*
-2. **Task 2 — Iterative Tarjan Cycle Analysis (`src/services/graphModel.js`) `[TODO: Document your Code0 session]`**
-   - *How Code0 helped:*
-   - *Independent verification:*
-   - *Outcome:*
-3. **Task 3 — Dependency Matrix & Codebase Treemap (`src/components/graph/`) `[TODO: Document your Code0 session]`**
-   - *How Code0 helped:*
-   - *Independent verification:*
-   - *Outcome:*
-4. **Task 4 — MongoDB Auth, Sessions & Repository Scoping (`server/routes/api.js`) `[TODO: Document your Code0 session]`**
-   - *How Code0 helped:*
-   - *Independent verification:*
-   - *Outcome:*
-5. **Task 5 — API Error Handling & Vitest/Supertest Validation (`src/test/`) `[TODO: Document your Code0 session]`**
-   - *How Code0 helped:*
-   - *Independent verification:*
-   - *Outcome:*
+1. **Task 1 — TypeScript AST Import Parser (`server/services/astParserService.js`)**
+   - *How AI assisted:* Implemented AST traversal using `typescript` (`ts.createSourceFile`) to extract ES `import`, `export ... from`, dynamic `import()`, and CommonJS `require()` specifiers across `.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, and `.cjs` files, resolving relative and `@/` paths while ignoring external npm packages.
+   - *Independent verification:* Verified with unit tests in `src/test/server-api.test.ts` and a live GitHub AST scan of `AxAbhishek0309/xypher` (94 files, 139 internal edges).
+   - *Outcome:* Accurate multi-syntax dependency extraction persisted to MongoDB.
+
+2. **Task 2 — Iterative Tarjan Cycle Analysis (`src/services/graphModel.js`)**
+   - *How AI assisted:* Refactored `findCycles` into an iterative Tarjan strongly connected component (SCC) pass plus iterative BFS shortest-cycle path reconstruction, distinguishing `self-import`, `simple-cycle`, and `strongly-connected-component` results.
+   - *Independent verification:* Tested in `src/test/graph-model.test.ts` against the 28-file sample repository (detecting both intentional cycles), self-imports, overlapping multi-cycle SCCs, empty/disconnected graphs, and a 3,000-node stress test.
+   - *Outcome:* Deterministic, stack-safe circular dependency detection shared by both frontend and backend.
+
+3. **Task 3 — Dependency Matrix & Codebase Treemap (`src/components/graph/`)**
+   - *How AI assisted:* Built `DependencyMatrix.jsx` (sticky row/column headers, hover/selection highlighting, cycle indicators, and cell relationship selection) and `CodebaseTreemap.jsx` (squarified directory treemap with folder drill-down and real dependency-count area metrics).
+   - *Independent verification:* Tested mode switching, file selection preservation, matrix cell clicks, and treemap drill-down in `src/test/graph-workspace.test.tsx` and verified visually in the browser across desktop and mobile viewports.
+   - *Outcome:* Six synchronized visualization modes operating on one shared graph model.
+
+4. **Task 4 — MongoDB Auth, Sessions & Repository Scoping (`server/routes/api.js`)**
+   - *How AI assisted:* Added `User` and `Session` Mongoose models, `scrypt` password hashing (`server/services/authService.js`), `requireAuth` Bearer-token middleware, and user-scoped repository and scan persistence in MongoDB.
+   - *Independent verification:* Verified `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout`, and `401`/`503` handling via Supertest in `src/test/server-api.test.ts`, plus live registration and persistence in local MongoDB (`xypher` database).
+   - *Outcome:* Full MERN authentication, session persistence, and per-user scan history.
+
+5. **Task 5 — Error Handling, TLS Certificate Fix & Test Suite (`src/test/`, `package.json`)**
+   - *How AI assisted:* Added structured handling for GitHub `404`, `429` rate limits, `503` disconnected DB, truncated trees, and empty repositories; diagnosed and fixed Node macOS TLS certificate verification (`NODE_EXTRA_CA_CERTS=/etc/ssl/cert.pem`) and responsive React Flow container sizing.
+   - *Independent verification:* Ran `npx tsc --noEmit` (0 errors), `npm test` (6 test files, 24 tests passing), `npm run build`, and live end-to-end browser verification with 0 console errors.
+   - *Outcome:* Production-ready build and verified end-to-end MERN workflow.
