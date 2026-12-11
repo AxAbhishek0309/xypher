@@ -123,6 +123,19 @@ npm run build
 
 ---
 
+## Screenshots
+
+### Public Playground — Dependency Matrix & Cycle Highlighting
+![XYPHER Playground Dependency Matrix](docs/screenshots/playground-matrix.png)
+
+### Architecture View & File Inspector
+![XYPHER Architecture Explorer](docs/screenshots/architecture-explorer.png)
+
+### Live GitHub AST Scan (`AxAbhishek0309/xypher` — 94 Files, 139 Links)
+![XYPHER Live MongoDB GitHub Scan](docs/screenshots/live-github-scan.png)
+
+---
+
 ## Known Limitations
 
 - **Public GitHub repositories only**: The GitHub integration fetches public repository trees and raw source files; private repositories require implementing user OAuth token exchange on the backend.
@@ -134,17 +147,25 @@ npm run build
 
 ## AI Development Experience (Code0 VS Code Extension)
 
-> **Action required before submission:** Document 3–5 specific development activities where you personally used the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0), including what Code0 assisted with, what you independently verified, and the final outcome.
+> **Action required before submission:** Document 3–5 specific development activities where you personally used the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) in VS Code, including what Code0 assisted with, what you independently verified, and the final outcome.
 
-1. **Task 1 — [Title, e.g., AST Import Parser / Express API Endpoint]**
+1. **Task 1 — TypeScript AST Import Parser (`server/services/astParserService.js`) `[TODO: Document your Code0 session]`**
    - *How Code0 helped:*
    - *Independent verification:*
    - *Outcome:*
-2. **Task 2 — [Title, e.g., Dependency Matrix & Treemap Components]**
+2. **Task 2 — Iterative Tarjan Cycle Analysis (`src/services/graphModel.js`) `[TODO: Document your Code0 session]`**
    - *How Code0 helped:*
    - *Independent verification:*
    - *Outcome:*
-3. **Task 3 — [Title, e.g., MongoDB Schema & Error Handling]**
+3. **Task 3 — Dependency Matrix & Codebase Treemap (`src/components/graph/`) `[TODO: Document your Code0 session]`**
+   - *How Code0 helped:*
+   - *Independent verification:*
+   - *Outcome:*
+4. **Task 4 — MongoDB Auth, Sessions & Repository Scoping (`server/routes/api.js`) `[TODO: Document your Code0 session]`**
+   - *How Code0 helped:*
+   - *Independent verification:*
+   - *Outcome:*
+5. **Task 5 — API Error Handling & Vitest/Supertest Validation (`src/test/`) `[TODO: Document your Code0 session]`**
    - *How Code0 helped:*
    - *Independent verification:*
    - *Outcome:*
