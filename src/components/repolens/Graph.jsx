@@ -1,27 +1,50 @@
-import { useMemo, useState, useEffect, useCallback } from 'react';
-import { ReactFlow, ReactFlowProvider, Background, Controls, MiniMap, Handle, Position, MarkerType, useNodesState, useReactFlow } from '@xyflow/react';
-import { FileCode2, Box, Braces, Settings2, Layers, GitBranch, Search, RotateCcw, Maximize, Map, Download, ArrowUpRight, ArrowDownLeft, X, CircleAlert, ChevronRight } from 'lucide-react';
-import { Button } from '../ui/button';
-import { graphNodes, graphEdges, cycleGroups } from '../../data/mock';
-import { layoutGraph, connectedIds } from '../../services/graphService';
-import { toast } from 'sonner';
-const icons={entry:FileCode2,component:Box,page:Layers,service:Braces,utility:GitBranch,configuration:Settings2};
-function FileNode({data,selected}) {const Icon=icons[data.category]||FileCode2;return <div className={`file-node ${data.category} ${selected?'selected':''} ${data.dim?'dim':''} ${data.cycle?'cycle':''}`}><Handle type="target" position={Position.Left}/><div className="node-title"><Icon/><span>{data.label}</span><span className="node-count">{data.count}</span></div><div className="node-folder">{data.folder}</div><Handle type="source" position={Position.Right}/></div>}
-const nodeTypes={file:FileNode};
-export function GraphPreview(){return <ReactFlowProvider><GraphCanvas preview/></ReactFlowProvider>}
-export function DependencyExplorer(){return <ReactFlowProvider><GraphCanvas/></ReactFlowProvider>}
-function GraphCanvas({preview=false}) {
- const [selected,setSelected]=useState(preview?null:'app');const [search,setSearch]=useState('');const [category,setCategory]=useState('all');const [mode,setMode]=useState('all');const [focused,setFocused]=useState(false);const [cycles,setCycles]=useState(false);const [activeCycle,setActiveCycle]=useState(null);const [minimap,setMinimap]=useState(!preview);const [direction,setDirection]=useState('LR');const [repo,setRepo]=useState('repolens-web');const [scan,setScan]=useState('Latest scan');
- const [nodes,setNodes,onNodesChange]=useNodesState(layoutGraph(graphNodes,graphEdges));const {fitView,setCenter}=useReactFlow();
- const neighbors=useMemo(()=>selected?connectedIds(selected,graphEdges,mode):new Set(graphNodes.map(n=>n.id)),[selected,mode]);
- const visibleNodes=useMemo(()=>nodes.filter(n=>(category==='all'||n.data.category===category)&&(!focused||neighbors.has(n.id))).map(n=>({...n,selected:n.id===selected,data:{...n.data,count:graphEdges.filter(e=>e.source===n.id).length,dim:activeCycle?!activeCycle.nodes.includes(n.id):search?!n.data.label.toLowerCase().includes(search.toLowerCase()):!preview&&selected?!neighbors.has(n.id):false,cycle:activeCycle?activeCycle.nodes.includes(n.id):cycles&&cycleGroups.some(c=>c.nodes.includes(n.id))}})),[nodes,category,focused,neighbors,selected,search,preview,cycles,activeCycle]);
- const edges=useMemo(()=>{const visible=new Set(visibleNodes.map(n=>n.id));return graphEdges.filter(e=>visible.has(e.source)&&visible.has(e.target)).map(e=>{const cycle=(cycles||activeCycle)&&cycleGroups.some(c=>(!activeCycle||c.id===activeCycle.id)&&c.nodes.includes(e.source)&&c.nodes.includes(e.target));const highlighted=selected&&(e.source===selected||e.target===selected);return {...e,animated:!!cycle,markerEnd:{type:MarkerType.ArrowClosed,width:14,height:14,color:cycle?'var(--warning)':'var(--muted-foreground)'},style:{stroke:cycle?'var(--warning)':highlighted?'var(--success)':'var(--muted-foreground)',strokeWidth:cycle||highlighted?1.7:1,opacity:!preview&&selected&&!highlighted&&!cycle?.22:.65}}})},[visibleNodes,selected,preview,cycles,activeCycle]);
- useEffect(()=>{const timer=setTimeout(()=>fitView({padding:preview?.12:.16,duration:250}),150);return ()=>clearTimeout(timer)},[fitView,preview,direction,focused,category]);
- const choose=useCallback((id)=>{setSelected(id);setSearch('');setActiveCycle(null);const node=nodes.find(n=>n.id===id);if(node)setCenter(node.position.x+95,node.position.y+38,{zoom:1,duration:450})},[nodes,setCenter]);
- const file=graphNodes.find(n=>n.id===selected);const incoming=graphEdges.filter(e=>e.target===selected);const outgoing=graphEdges.filter(e=>e.source===selected);
- function reset(next=direction){setNodes(layoutGraph(graphNodes,graphEdges,next));setSelected(preview?null:'app');setSearch('');setActiveCycle(null);setFocused(false);setTimeout(()=>fitView({padding:.16,duration:300}),80)}
- function download(){const blob=new Blob([JSON.stringify({repository:repo,scan,nodes,edges:graphEdges},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='repolens-dependency-graph.json';a.click();URL.revokeObjectURL(url);toast.success('Dependency graph exported')}
- const canvas=<div className="graph-stage"><ReactFlow nodes={visibleNodes} edges={edges} nodeTypes={nodeTypes} onNodesChange={onNodesChange} onNodeClick={(_,node)=>{setSelected(node.id);setActiveCycle(null)}} onPaneClick={()=>{setSelected(null);setActiveCycle(null)}} fitView minZoom={.15} maxZoom={2} proOptions={{hideAttribution:true}}><Background gap={20} size={1} color="var(--graph-dot)"/>{!preview&&<Controls showInteractive={false}/>} {minimap&&<MiniMap pannable zoomable nodeColor="var(--primary)"/>}</ReactFlow></div>;
- if(preview)return canvas;
- return <><div className="explorer-toolbar"><select aria-label="Repository" value={repo} onChange={e=>{setRepo(e.target.value);toast.info('Showing sample architecture for '+e.target.value)}}><option>repolens-web</option><option>design-system</option><option>api-gateway</option></select><select aria-label="Scan" value={scan} onChange={e=>{setScan(e.target.value);toast.info('Showing sample graph for '+e.target.value)}}><option>Latest scan</option><option>Dec 9, 4:12 PM</option></select><div className="search-field"><Search size={14}/><input aria-label="Search graph files" placeholder="Find a file…" value={search} onChange={e=>setSearch(e.target.value)}/></div><select aria-label="File type filter" value={category} onChange={e=>setCategory(e.target.value)}><option value="all">All file types</option>{Object.keys(icons).map(type=><option key={type} value={type}>{type[0].toUpperCase()+type.slice(1)}</option>)}</select><select aria-label="Graph layout" value={direction} onChange={e=>{setDirection(e.target.value);reset(e.target.value)}}><option value="LR">Horizontal</option><option value="TB">Vertical</option></select><Button size="sm" variant={cycles?'default':'outline'} onClick={()=>{setCycles(!cycles);setActiveCycle(null)}}><CircleAlert/>Cycles</Button><Button size="icon" variant="outline" title="Export graph" aria-label="Export graph" onClick={download}><Download/></Button></div><div className="graph-workspace">{canvas}<aside className="inspector"><div className="inspector-head">FILE INSPECTOR<Button size="icon" variant="ghost" aria-label="Clear selection" onClick={()=>{setSelected(null);setActiveCycle(null)}}><X size={14}/></Button></div>{file?<><div className="status">{file.data.category}</div><h2>{file.data.label}</h2><p className="inspector-path">{file.data.folder}/{file.data.label}</p><div className="inspector-metrics"><div><strong>{incoming.length}</strong><span>Incoming imports</span></div><div><strong>{outgoing.length}</strong><span>Outgoing imports</span></div></div><select aria-label="Dependency direction" value={mode} onChange={e=>setMode(e.target.value)} className="w-full"><option value="all">All connections</option><option value="incoming">Incoming only</option><option value="outgoing">Outgoing only</option></select><Button size="sm" variant="outline" className="w-full mt-3" onClick={()=>setFocused(!focused)}>{focused?'Show full graph':'Focus on this file'}</Button><h3><ArrowDownLeft size={12} className="inline mr-1"/> Imported by · {incoming.length}</h3>{incoming.map(e=>{const n=graphNodes.find(n=>n.id===e.source);return <Button key={e.id} variant="ghost" className="dependency-link" onClick={()=>choose(e.source)}>{n?.data.label}<ChevronRight size={12}/></Button>})}{!incoming.length&&<p className="muted text-xs">No incoming imports</p>}<h3><ArrowUpRight size={12} className="inline mr-1"/> Imports · {outgoing.length}</h3>{outgoing.map(e=>{const n=graphNodes.find(n=>n.id===e.target);return <Button key={e.id} variant="ghost" className="dependency-link" onClick={()=>choose(e.target)}>{n?.data.label}<ChevronRight size={12}/></Button>})}{cycleGroups.some(c=>c.nodes.includes(selected))&&<div className="demo-note text-warning"><CircleAlert size={13} className="inline mr-1"/>Part of a circular dependency.{activeCycle&&<p className="mt-2">{activeCycle.nodes.map(id=>graphNodes.find(n=>n.id===id)?.data.label).join(' → ')} → {file.data.label}</p>}</div>}</>:<div className="empty-state border-0 px-0"><FileCode2 size={28} className="mx-auto"/><h2>Select a file</h2><p>Its dependencies and architecture details will appear here.</p></div>}</aside></div><div className="graph-footer"><div className="graph-legend"><span><i className="entry"/>Entry</span><span><i/>Component</span><span><i className="service"/>Service / Page</span><span><i className="utility"/>Utility</span></div><div className="flex items-center gap-2"><span>{visibleNodes.length} files · {edges.length} dependencies</span><Button variant="ghost" size="icon" title="Reset layout" aria-label="Reset layout" onClick={()=>reset()}><RotateCcw/></Button><Button variant="ghost" size="icon" title="Fit to view" aria-label="Fit to view" onClick={()=>fitView({padding:.15,duration:300})}><Maximize/></Button><Button variant={minimap?'secondary':'ghost'} size="icon" title="Toggle minimap" aria-label="Toggle minimap" onClick={()=>setMinimap(!minimap)}><Map/></Button></div></div><section className="cycle-section"><div className="section-title"><h2>Circular dependencies <span className="muted text-xs ml-2">2 groups · 6 affected files</span></h2><span className="status warning">Needs attention</span></div>{cycleGroups.map(c=><div className="cycle-row" key={c.id}><CircleAlert size={16}/><span className="status warning">{c.severity}</span><span className="mono">{[...c.nodes,c.nodes[0]].map(id=>graphNodes.find(n=>n.id===id)?.data.label).join(' → ')}</span><Button variant="outline" size="sm" onClick={()=>{setActiveCycle(c);setCycles(true);setSelected(c.nodes[0]);setCategory('all');setFocused(false);fitView({nodes:nodes.filter(n=>c.nodes.includes(n.id)),padding:.3,duration:350})}}>Inspect cycle<ArrowUpRight/></Button></div>)}</section></>;
+import { useMemo, useState } from 'react';
+import { ReactFlowProvider } from '@xyflow/react';
+import { ArchitectureGraph } from '../graph/ArchitectureGraph';
+import { GraphWorkspace } from '../graph/GraphWorkspace';
+import { computeEmphasis, findCycles } from '../../services/graphModel';
+import { getSampleGraphData } from '../../services/sampleGraphService';
+
+export function GraphPreview() {
+  const { graph } = useMemo(() => getSampleGraphData(), []);
+  const [selected, setSelected] = useState(null);
+  const cycles = useMemo(() => findCycles(graph), [graph]);
+
+  const emphasis = useMemo(
+    () =>
+      computeEmphasis(graph, {
+        selected,
+        direction: 'all',
+        showCycles: false,
+        cycles,
+      }),
+    [graph, selected, cycles],
+  );
+
+  const view = useMemo(
+    () => ({
+      selected,
+      hidden: new Set(),
+      emphasis,
+      overrides: {},
+      minimap: false,
+      layoutVersion: 0,
+      fitNonce: 0,
+      onSelect: (id) => setSelected(id),
+      onClear: () => setSelected(null),
+      onMove: () => {},
+    }),
+    [selected, emphasis],
+  );
+
+  return (
+    <ReactFlowProvider>
+      <ArchitectureGraph graph={graph} view={view} layoutDirection="LR" />
+    </ReactFlowProvider>
+  );
+}
+
+export function DependencyExplorer() {
+  const { graph, repository } = useMemo(() => getSampleGraphData(), []);
+  return <GraphWorkspace graph={graph} repository={repository} initialMode="architecture" />;
 }

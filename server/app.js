@@ -1,0 +1,41 @@
+import express from 'express';
+import cors from 'cors';
+import { createApiRouter } from './routes/api.js';
+import { AppError } from './services/errors.js';
+
+export function createApp(options = {}) {
+  const app = express();
+
+  app.use(
+    cors({
+      origin: options.corsOrigin || true,
+      credentials: true,
+    }),
+  );
+  app.use(express.json({ limit: '1mb' }));
+
+  app.use('/api', createApiRouter(options));
+
+  app.use((err, _req, res, _next) => {
+    if (err instanceof AppError) {
+      return res.status(err.status).json({
+        error: err.message,
+        code: err.code,
+        details: err.details,
+      });
+    }
+    if (err?.name === 'CastError') {
+      return res.status(400).json({
+        error: 'Invalid identifier format.',
+        code: 'INVALID_ID',
+      });
+    }
+    console.error('[xypher-api] Unexpected error:', err);
+    return res.status(500).json({
+      error: 'Internal server error.',
+      code: 'SERVER_ERROR',
+    });
+  });
+
+  return app;
+}

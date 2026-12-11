@@ -1,7 +1,293 @@
 import { Link } from '@tanstack/react-router';
-import { Github, ArrowUpRight, ArrowRight, Network, CircleAlert, GitBranch, Layers, ShieldCheck, Box, Check, FileCode2 } from 'lucide-react';
+import {
+  Github,
+  ArrowUpRight,
+  ArrowRight,
+  Network,
+  CircleAlert,
+  GitBranch,
+  Layers,
+  ShieldCheck,
+  Box,
+  FileCode2,
+} from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Button } from '../components/ui/button';
 import { Brand } from '../components/repolens/Shared';
 import { GraphPreview } from '../components/repolens/Graph';
-export default function Landing(){return <><header className="landing-nav"><Brand/><nav className="nav-links"><a href="#product">Product</a><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#documentation">Documentation<ArrowUpRight size={11} className="inline ml-1"/></a></nav><div className="nav-actions"><Link to="/login" className="text-xs">Sign in</Link><Button asChild size="sm" className="dark-button"><Link to="/register">Get started<ArrowUpRight/></Link></Button></div></header><main><section className="hero" id="product"><motion.div initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.5}}><div className="eyebrow"><span className="eyebrow-dot"/>CODEBASE INTELLIGENCE PLATFORM</div><h1>Your codebase,<br/>without the <span>blind spots.</span></h1><p className="hero-description">Connect your GitHub repository. Discover its architecture,<br className="hidden sm:block"/> trace dependencies, and uncover hidden complexity.</p><div className="hero-actions"><Button asChild size="lg"><Link to="/register"><Github/>Connect GitHub<ArrowUpRight/></Link></Button><Button asChild variant="outline" size="lg"><Link to="/app">Explore demo<ArrowRight/></Link></Button></div><p className="hero-note"><ShieldCheck size={12}/>Your code stays yours. Always.</p></motion.div><div className="hero-graph"><div className="graph-preview-bar"><div><div className="window-dots"><i/><i/><i/></div><Github size={14}/><strong>acme / repolens-web</strong><span className="mono muted">main</span></div><div><span className="status">Interactive demo</span><Link to="/app/explorer/$scanId" params={{scanId:'scan-001'}} aria-label="Open dependency explorer"><ArrowUpRight size={15}/></Link></div></div><GraphPreview/></div></section><div className="sample-stats"><div><strong>12,840<span className="text-success">+</span></strong><span>Repository files analyzed</span></div><div><strong>38,216</strong><span>Dependencies mapped</span></div><div><strong>128</strong><span>Circular imports uncovered</span></div></div><p className="sample-label">ILLUSTRATIVE METRICS FROM SAMPLE REPOSITORIES</p><section className="public-section" id="features"><div className="eyebrow muted">LESS GUESSWORK. MORE CLARITY.</div><h2>See the bigger picture.<br/>And every little connection.</h2><p>Everything you need to understand what’s under the hood.</p><div className="feature-grid"><article className="feature-item"><Network className="feature-icon"/><h3>Architecture, made visible.</h3><p>Turn tangled imports into a living map of your codebase. Follow the connections, not the breadcrumbs.</p><div className="feature-visual"><span className="mini-file">App.jsx</span><ArrowRight size={14}/><span className="mini-file">Dashboard.jsx</span><ArrowRight size={14}/><span className="mini-file">api.js</span></div></article><article className="feature-item"><CircleAlert className="feature-icon"/><h3>Break the cycle.</h3><p>Find circular dependencies before they find you. Pinpoint the files and paths that need attention.</p><div className="feature-visual"><span className="mini-file cycle">App.jsx</span><GitBranch size={17} className="text-warning"/><span className="mini-file cycle">Analytics.jsx</span><span className="status warning">Cycle detected</span></div></article><article className="feature-item"><Box className="feature-icon"/><h3>Know your key players.</h3><p>Discover the modules your code depends on most. Make your next refactor an informed one.</p><div className="feature-visual"><span className="mini-file">utils/format.js</span><span className="status">24 incoming imports</span></div></article><article className="feature-item"><Layers className="feature-icon"/><h3>Watch your codebase evolve.</h3><p>Compare scans, track structural changes, and see whether your architecture is getting healthier.</p><div className="feature-visual"><span className="mini-file">Dec 9</span><ArrowRight size={14}/><span className="mini-file">Dec 10</span><span className="status">−1 circular dependency</span></div></article></div></section><section className="public-section border-t border-border" id="how-it-works"><div className="eyebrow muted">FROM REPOSITORY TO REVELATION</div><h2>Clarity is four steps away.</h2><div className="steps">{[['Connect your repository','Bring your GitHub project into one workspace.'],['Let the code speak','Source files and imports become structured intelligence.'],['Explore the connections','Pan, zoom, and follow every dependency in your architecture.'],['Build with confidence','Spot complexity and make your next change with clarity.']].map(([title,copy],i)=><div key={title}><div className="step-number">0{i+1}<ArrowUpRight size={16} className="float-right"/></div><h3>{title}</h3><p>{copy}</p></div>)}</div></section><section className="public-section doc-section" id="documentation"><div className="section-title"><div><div className="eyebrow muted">DEVELOPER NOTES</div><h2>A map. Not another mystery.</h2></div><FileCode2 size={35}/></div><p>RepoLens maps internal imports between source files. Select any file to inspect its incoming and outgoing dependencies, or explore circular import groups to identify architectural coupling. This preview uses sample codebase data; GitHub integration will be connected separately.</p><Button asChild variant="outline" className="mt-6"><Link to="/app/explorer/$scanId" params={{scanId:'scan-001'}}>Open the interactive explorer<ArrowUpRight/></Link></Button></section><section className="bottom-cta"><h2>Great code starts with a clear picture.</h2><Button asChild size="lg"><Link to="/register">Get started with RepoLens<ArrowUpRight/></Link></Button><p className="mt-4 text-xs opacity-60">Understand your codebase. See how everything connects.</p></section></main><footer className="public-footer"><Brand small/><span>© 2026 RepoLens. Built for the bigger picture.</span><Link to="/app">Explore the demo<ArrowUpRight size={12} className="inline ml-1"/></Link></footer></>}
+
+export default function Landing() {
+  return (
+    <>
+      <header className="landing-nav">
+        <Brand />
+        <nav className="nav-links">
+          <a href="#product">Product</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <Link to="/playground">Playground</Link>
+          <a href="#documentation">
+            Documentation
+            <ArrowUpRight size={11} className="inline ml-1" />
+          </a>
+        </nav>
+        <div className="nav-actions">
+          <Link to="/login" className="text-xs">
+            Sign in
+          </Link>
+          <Button asChild size="sm" className="dark-button">
+            <Link to="/playground">
+              Explore Demo
+              <ArrowUpRight />
+            </Link>
+          </Button>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero" id="product">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="eyebrow">
+              <span className="eyebrow-dot" />
+              XYPHER · CODEBASE INTELLIGENCE PLATFORM
+            </div>
+            <h1>
+              Your codebase,
+              <br />
+              without the <span>blind spots.</span>
+            </h1>
+            <p className="hero-description">
+              Connect your GitHub repository. Discover its architecture,
+              <br className="hidden sm:block" /> trace dependencies, and uncover hidden complexity.
+            </p>
+            <div className="hero-actions">
+              <Button asChild size="lg" data-testid="landing-playground-cta">
+                <Link to="/playground">
+                  Explore Interactive Demo
+                  <ArrowRight />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link to="/register">
+                  <Github />
+                  Connect GitHub
+                  <ArrowUpRight />
+                </Link>
+              </Button>
+            </div>
+            <p className="hero-note">
+              <ShieldCheck size={12} />
+              No sign-in required for the interactive playground. Your code stays yours.
+            </p>
+          </motion.div>
+
+          <div className="hero-graph">
+            <div className="graph-preview-bar">
+              <div className="preview-bar-left">
+                <div className="window-dots" aria-hidden="true">
+                  <i className="dot-close" />
+                  <i className="dot-min" />
+                  <i className="dot-max" />
+                </div>
+                <div className="preview-repo-pill">
+                  <Github size={13} />
+                  <strong>acme / storefront-web</strong>
+                  <span className="mono muted">main</span>
+                </div>
+              </div>
+              <div className="preview-bar-right">
+                <span className="mono muted hidden sm:inline">28 files · 41 links</span>
+                <span className="status">Sample data</span>
+                <Link
+                  to="/playground"
+                  aria-label="Open interactive playground"
+                  className="preview-open-link"
+                >
+                  Open playground
+                  <ArrowUpRight size={14} />
+                </Link>
+              </div>
+            </div>
+            <GraphPreview />
+          </div>
+        </section>
+
+        <div className="sample-stats">
+          <div>
+            <strong>
+              28<span className="text-success"> files</span>
+            </strong>
+            <span>Sample JavaScript modules</span>
+          </div>
+          <div>
+            <strong>41</strong>
+            <span>Mapped import links</span>
+          </div>
+          <div>
+            <strong>2</strong>
+            <span>Circular dependency chains</span>
+          </div>
+        </div>
+        <p className="sample-label">SAMPLE REPOSITORY METRICS · INTERACTIVE PLAYGROUND</p>
+
+        <section className="public-section" id="features">
+          <div className="eyebrow muted">LESS GUESSWORK. MORE CLARITY.</div>
+          <h2>
+            See the bigger picture.
+            <br />
+            And every little connection.
+          </h2>
+          <p>Six synchronized dependency views backed by one shared graph model.</p>
+          <div className="feature-grid">
+            <article className="feature-item">
+              <Network className="feature-icon" />
+              <h3>Six visualization modes.</h3>
+              <p>
+                Switch seamlessly between Architecture, Network, Radial, Module, Dependency Matrix,
+                and Codebase Treemap without losing your selected file.
+              </p>
+              <div className="feature-visual">
+                <span className="mini-file">App.jsx</span>
+                <ArrowRight size={14} />
+                <span className="mini-file">Router.jsx</span>
+                <ArrowRight size={14} />
+                <span className="mini-file">Dashboard.jsx</span>
+              </div>
+            </article>
+            <article className="feature-item">
+              <CircleAlert className="feature-icon" />
+              <h3>Break the cycle.</h3>
+              <p>
+                Detect circular dependencies and strongly connected components automatically. Focus
+                and inspect the exact chain.
+              </p>
+              <div className="feature-visual">
+                <span className="mini-file cycle">authService.js</span>
+                <GitBranch size={17} className="text-destructive" />
+                <span className="mini-file cycle">useAuth.js</span>
+                <span className="status critical">Cycle detected</span>
+              </div>
+            </article>
+            <article className="feature-item">
+              <Box className="feature-icon" />
+              <h3>Know your key players.</h3>
+              <p>
+                Discover which modules your codebase depends on most with the dependency matrix and
+                file inspector.
+              </p>
+              <div className="feature-visual">
+                <span className="mini-file">services/api.js</span>
+                <span className="status">Incoming & outgoing trace</span>
+              </div>
+            </article>
+            <article className="feature-item">
+              <Layers className="feature-icon" />
+              <h3>Directory hierarchy & structure.</h3>
+              <p>
+                Expand folder groups in Module View or drill down through directories in the
+                Codebase Treemap.
+              </p>
+              <div className="feature-visual">
+                <span className="mini-file">src/components</span>
+                <ArrowRight size={14} />
+                <span className="mini-file">src/services</span>
+                <span className="status">Drill-down ready</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section className="public-section border-t border-border" id="how-it-works">
+          <div className="eyebrow muted">FROM REPOSITORY TO REVELATION</div>
+          <h2>Clarity is four steps away.</h2>
+          <div className="steps">
+            {[
+              [
+                'Explore the playground',
+                'Try all six interactive graph visualizations immediately with no sign-in required.',
+              ],
+              [
+                'Connect your backend',
+                'Point XYPHER to your Express/MongoDB API to parse real GitHub repositories.',
+              ],
+              [
+                'Inspect every module',
+                'Search, filter by category, focus neighborhoods, and inspect incoming or outgoing imports.',
+              ],
+              [
+                'Eliminate circular imports',
+                'Pinpoint strongly connected components and trace exact dependency chains.',
+              ],
+            ].map(([title, copy], i) => (
+              <div key={title}>
+                <div className="step-number">
+                  0{i + 1}
+                  <ArrowUpRight size={16} className="float-right" />
+                </div>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="public-section doc-section" id="documentation">
+          <div className="section-title">
+            <div>
+              <div className="eyebrow muted">DEVELOPER NOTES</div>
+              <h2>A map. Not another mystery.</h2>
+            </div>
+            <FileCode2 size={35} />
+          </div>
+          <p>
+            XYPHER maps internal imports between source files. Select any file to inspect its
+            incoming and outgoing dependencies, explore circular import chains, or inspect the
+            adjacency matrix and treemap. The public playground uses a sample 28-file JavaScript
+            codebase; live repository scans connect through the Express backend via{' '}
+            <code className="mono">VITE_API_BASE_URL</code>.
+          </p>
+          <div className="flex flex-wrap gap-3 mt-6">
+            <Button asChild>
+              <Link to="/playground">
+                Explore Interactive Demo
+                <ArrowRight />
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/app/explorer/$scanId" params={{ scanId: 'scan-001' }}>
+                Open workspace explorer
+                <ArrowUpRight />
+              </Link>
+            </Button>
+          </div>
+        </section>
+
+        <section className="bottom-cta">
+          <h2>Great code starts with a clear picture.</h2>
+          <Button asChild size="lg">
+            <Link to="/playground">
+              Explore Interactive Demo
+              <ArrowUpRight />
+            </Link>
+          </Button>
+          <p className="mt-4 text-xs opacity-60">
+            Understand your codebase. See how everything connects.
+          </p>
+        </section>
+      </main>
+
+      <footer className="public-footer">
+        <Brand small />
+        <span>© 2026 XYPHER. Built for the bigger picture.</span>
+        <Link to="/playground">
+          Interactive Playground
+          <ArrowUpRight size={12} className="inline ml-1" />
+        </Link>
+      </footer>
+    </>
+  );
+}

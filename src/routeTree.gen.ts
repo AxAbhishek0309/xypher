@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as PlaygroundRouteImport } from './routes/playground'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppRepositoriesRouteImport } from './routes/app.repositories'
@@ -34,6 +35,11 @@ const AppRoute = AppRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlaygroundRoute = PlaygroundRouteImport.update({
+  id: '/playground',
+  path: '/playground',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/playground': typeof PlaygroundRoute
   '/register': typeof RegisterRoute
   '/app/repositories': typeof AppRepositoriesRouteWithChildren
   '/app/scans': typeof AppScansRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/playground': typeof PlaygroundRoute
   '/register': typeof RegisterRoute
   '/app/scans': typeof AppScansRoute
   '/app/settings': typeof AppSettingsRoute
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/playground': typeof PlaygroundRoute
   '/register': typeof RegisterRoute
   '/app/repositories': typeof AppRepositoriesRouteWithChildren
   '/app/scans': typeof AppScansRoute
@@ -121,6 +130,7 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/login'
+    | '/playground'
     | '/register'
     | '/app/repositories'
     | '/app/scans'
@@ -133,6 +143,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/login'
+    | '/playground'
     | '/register'
     | '/app/scans'
     | '/app/settings'
@@ -145,6 +156,7 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/login'
+    | '/playground'
     | '/register'
     | '/app/repositories'
     | '/app/scans'
@@ -159,6 +171,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
   LoginRoute: typeof LoginRoute
+  PlaygroundRoute: typeof PlaygroundRoute
   RegisterRoute: typeof RegisterRoute
 }
 
@@ -183,6 +196,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/playground': {
+      id: '/playground'
+      path: '/playground'
+      fullPath: '/playground'
+      preLoaderRoute: typeof PlaygroundRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -280,6 +300,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
   LoginRoute: LoginRoute,
+  PlaygroundRoute: PlaygroundRoute,
   RegisterRoute: RegisterRoute,
 }
 export const routeTree = rootRouteImport
