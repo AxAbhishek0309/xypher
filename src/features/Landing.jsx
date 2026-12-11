@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { Link } from '@tanstack/react-router';
 import {
   Github,
@@ -11,12 +12,32 @@ import {
   Box,
   FileCode2,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Button } from '../components/ui/button';
 import { Brand } from '../components/repolens/Shared';
 import { GraphPreview } from '../components/repolens/Graph';
 
 export default function Landing() {
+  const heroRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const copyY = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [0, 0] : [0, -28]);
+  const copyOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.8],
+    prefersReducedMotion ? [1, 1] : [1, 0.45],
+  );
+  const windowY = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [0, 0] : [0, -18]);
+  const windowScale = useTransform(
+    scrollYProgress,
+    [0, 0.5, 1],
+    prefersReducedMotion ? [1, 1, 1] : [0.99, 1, 0.985],
+  );
+
   return (
     <>
       <header className="landing-nav">
@@ -45,11 +66,12 @@ export default function Landing() {
       </header>
 
       <main>
-        <section className="hero" id="product">
+        <section className="hero" id="product" ref={heroRef}>
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            style={{ y: copyY, opacity: copyOpacity }}
           >
             <div className="eyebrow">
               <span className="eyebrow-dot" />
@@ -85,7 +107,13 @@ export default function Landing() {
             </p>
           </motion.div>
 
-          <div className="hero-graph">
+          <motion.div
+            className="hero-graph"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.55, delay: 0.1, ease: 'easeOut' }}
+            style={{ y: windowY, scale: windowScale }}
+          >
             <div className="graph-preview-bar">
               <div className="preview-bar-left">
                 <div className="window-dots" aria-hidden="true">
@@ -113,10 +141,16 @@ export default function Landing() {
               </div>
             </div>
             <GraphPreview />
-          </div>
+          </motion.div>
         </section>
 
-        <div className="sample-stats">
+        <motion.div
+          className="sample-stats"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.4, ease: 'easeOut' }}
+        >
           <div>
             <strong>
               28<span className="text-success"> files</span>
@@ -131,7 +165,7 @@ export default function Landing() {
             <strong>2</strong>
             <span>Circular dependency chains</span>
           </div>
-        </div>
+        </motion.div>
         <p className="sample-label">SAMPLE REPOSITORY METRICS · INTERACTIVE PLAYGROUND</p>
 
         <section className="public-section" id="features">
@@ -142,7 +176,13 @@ export default function Landing() {
             And every little connection.
           </h2>
           <p>Six synchronized dependency views backed by one shared graph model.</p>
-          <div className="feature-grid">
+          <motion.div
+            className="feature-grid"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+          >
             <article className="feature-item">
               <Network className="feature-icon" />
               <h3>Six visualization modes.</h3>
@@ -198,7 +238,7 @@ export default function Landing() {
                 <span className="status">Drill-down ready</span>
               </div>
             </article>
-          </div>
+          </motion.div>
         </section>
 
         <section className="public-section border-t border-border" id="how-it-works">
