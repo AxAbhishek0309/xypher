@@ -145,7 +145,7 @@ npm run build
 - **Public GitHub repositories only**: The GitHub integration fetches public repository trees and raw source files; private repositories require implementing user OAuth token exchange on the backend.
 - **Large repository cap**: By default `MAX_FILES_PER_SCAN` caps AST parsing at 250 JS/TS files per scan (and GitHub's recursive tree API truncates extremely large trees), displaying an incomplete-tree warning in the UI when triggered.
 - **Static import resolution**: Resolves relative (`./`, `../`), index, and `@/` (`src/`) static/dynamic `import` and `require()` string literals; computed dynamic imports (`import(variable)`) and custom `tsconfig` path mappings beyond `@/*` are not resolved.
-- **Demo workspace auth**: `/login` and `/register` remain lightweight workspace entry screens rather than full production session auth.
+- **GitHub OAuth vs. Public Scanning**: Authentication uses email/password accounts (`scrypt` password hashing + 7-day MongoDB TTL sessions); GitHub OAuth sign-in is not configured yet, so repository scans operate on public GitHub repositories via the server-side `GITHUB_TOKEN`.
 
 ---
 
