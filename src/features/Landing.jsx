@@ -65,7 +65,7 @@ export default function Landing() {
         </div>
       </header>
 
-      <main>
+      <main className="landing-main">
         <section className="hero" id="product" ref={heroRef}>
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
@@ -144,6 +144,7 @@ export default function Landing() {
           </motion.div>
         </section>
 
+        <div className="landing-body">
         <motion.div
           className="sample-stats"
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
@@ -305,6 +306,7 @@ export default function Landing() {
             </Button>
           </div>
         </section>
+        </div>
 
         <section className="bottom-cta">
           <h2>Great code starts with a clear picture.</h2>
