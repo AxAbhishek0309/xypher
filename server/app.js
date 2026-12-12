@@ -6,9 +6,20 @@ import { AppError } from './services/errors.js';
 export function createApp(options = {}) {
   const app = express();
 
+  const allowedOrigins =
+    typeof options.corsOrigin === 'string'
+      ? options.corsOrigin
+          .split(',')
+          .map((o) => o.trim().replace(/\/+$/, ''))
+          .filter(Boolean)
+      : options.corsOrigin;
+
   app.use(
     cors({
-      origin: options.corsOrigin || true,
+      origin:
+        Array.isArray(allowedOrigins) && allowedOrigins.length === 1
+          ? allowedOrigins[0]
+          : allowedOrigins || true,
       credentials: true,
     }),
   );
