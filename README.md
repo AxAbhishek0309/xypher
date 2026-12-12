@@ -4,6 +4,10 @@ Codebase intelligence and interactive dependency visualization platform built wi
 
 XYPHER turns JavaScript and TypeScript repositories into interactive dependency graphs—helping developers trace imports, inspect module relationships, and uncover circular dependencies without blind spots.
 
+- **Live Web App (Vercel)**: https://xypher-prod.vercel.app/
+- **Public Interactive Playground (No Sign-in Required)**: https://xypher-prod.vercel.app/playground
+- **Backend API Health (Render + MongoDB Atlas)**: https://xypher-f44s.onrender.com/api/health
+
 ---
 
 ## Features and Functionality
