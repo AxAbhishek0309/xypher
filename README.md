@@ -48,16 +48,35 @@ XYPHER turns JavaScript and TypeScript repositories into interactive dependency 
 
 ## Application Architecture
 
-```text
-GitHub Repository
-  → GitHub REST API (server/services/githubService.js)
-  → Repository File Tree & Raw Source Fetch (truncation & rate-limit aware)
-  → JS/TS AST Import Parser (server/services/astParserService.js)
-  → Internal Dependency Graph & Tarjan Cycle Analysis (server/services/graphAnalysisService.js)
-  → MongoDB Persistence (server/models/Repository.js, Scan.js)
-  → Express REST API (server/routes/api.js)
-  → React Visualization Workspace (src/components/graph/*, src/features/Explorer.jsx)
+```mermaid
+flowchart TB
+  subgraph Client["Frontend — React.js + TanStack Start (Vercel)"]
+    PG["Public Playground (/playground)"]
+    UI["GraphWorkspace (6 Modes + Inspector + Cycles)"]
+    AUTH["Auth & Workspace (/login, /register, /app)"]
+  end
+
+  subgraph Server["Backend — Node.js + Express.js (Render)"]
+    API["REST API (/api/*) & requireAuth"]
+    GH["GitHub Fetcher (githubService.js)"]
+    AST["TS AST Parser (astParserService.js)"]
+    TAR["Tarjan SCC Analyzer (graphAnalysisService.js)"]
+  end
+
+  DB[("MongoDB Atlas (users, sessions, repositories, scans)")]
+  GHAPI["GitHub REST API"]
+
+  PG --> UI
+  AUTH --> UI
+  AUTH -->|"Bearer Token"| API
+  UI <-->|"JSON & Graph Payloads"| API
+  API <-->|"Mongoose ODM"| DB
+  API --> GH
+  GH <-->|"Tree & Raw JS/TS"| GHAPI
+  GH --> AST --> TAR --> API
 ```
+
+> Printable 1-page diagram: [docs/XYPHER-Architecture.pdf](docs/XYPHER-Architecture.pdf)
 
 ### Key Directories
 - `src/routes/` — TanStack Router file routes (`/`, `/playground`, `/app/explorer/$scanId`, etc.)
