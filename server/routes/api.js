@@ -18,6 +18,21 @@ import {
 } from '../services/authService.js';
 import { AppError } from '../services/errors.js';
 
+function formatIstTimestamp(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return `${date.toLocaleString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  })} IST`;
+}
+
 function formatUser(doc) {
   const obj = typeof doc.toObject === 'function' ? doc.toObject() : doc;
   return {
@@ -44,7 +59,7 @@ function formatRepo(doc) {
     cycles: obj.cycles ?? 0,
     health: obj.health ?? 100,
     latestScanId: obj.latestScanId || null,
-    scan: obj.lastScannedAt ? new Date(obj.lastScannedAt).toLocaleString() : 'Not scanned',
+    scan: obj.lastScannedAt ? formatIstTimestamp(obj.lastScannedAt) : 'Not scanned',
   };
 }
 
@@ -65,7 +80,7 @@ function formatScanSummary(doc, repositoryNameFallback = '') {
     health: obj.health ?? 100,
     truncated: Boolean(obj.truncated),
     warnings: obj.warnings || [],
-    time: obj.createdAt ? new Date(obj.createdAt).toLocaleString() : 'Just now',
+    time: obj.createdAt ? formatIstTimestamp(obj.createdAt) : 'Just now',
   };
 }
 
