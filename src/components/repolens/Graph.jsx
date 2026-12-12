@@ -28,6 +28,7 @@ export function GraphPreview() {
       emphasis,
       overrides: {},
       minimap: false,
+      showSelectionHud: false,
       layoutVersion: 0,
       fitNonce: 0,
       onSelect: (id) => setSelected(id),

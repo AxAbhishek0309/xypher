@@ -70,6 +70,7 @@ export function GraphWorkspace({
   const [overridesByMode, setOverridesByMode] = useState({});
   const [layoutVersion, setLayoutVersion] = useState(0);
   const [fitNonce, setFitNonce] = useState(0);
+  const [locateRequest, setLocateRequest] = useState(null);
 
   // Keep selected and radialRoot valid when graph changes (e.g. switching scans)
   useEffect(() => {
@@ -162,6 +163,11 @@ export function GraphWorkspace({
     setFitNonce((n) => n + 1);
   }, []);
 
+  const onLocate = useCallback((id) => {
+    if (!id) return;
+    setLocateRequest({ id, nonce: Date.now() });
+  }, []);
+
   const onToggleFolder = useCallback((folder) => {
     setExpandedFolders((prev) => {
       const next = new Set(prev);
@@ -235,7 +241,9 @@ export function GraphWorkspace({
       minimap,
       layoutVersion,
       fitNonce,
+      locateRequest,
       onSelect,
+      onLocate,
       onClear: onClearSelection,
       onMove,
     }),
@@ -248,7 +256,9 @@ export function GraphWorkspace({
       minimap,
       layoutVersion,
       fitNonce,
+      locateRequest,
       onSelect,
+      onLocate,
       onClearSelection,
       onMove,
     ],
@@ -346,6 +356,7 @@ export function GraphWorkspace({
             onSelectFile={onSelect}
             onInspectCycle={onInspectCycle}
             onSetRadialRoot={onSetRadialRoot}
+            onLocateFile={onLocate}
             onClearSelection={onClearSelection}
             onClose={() => setInspectorOpen(false)}
             isOpen={inspectorOpen}

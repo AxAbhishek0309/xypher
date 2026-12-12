@@ -23,6 +23,7 @@ export function FileInspector({
   onSelectFile,
   onInspectCycle,
   onSetRadialRoot,
+  onLocateFile = undefined,
   onClearSelection,
   onClose,
   isOpen,
@@ -135,6 +136,17 @@ export function FileInspector({
                 >
                   <Orbit size={13} />
                   Radial
+                </Button>
+              )}
+              {onLocateFile && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => onLocateFile(file.id)}
+                  title="Zoom and center graph on this file"
+                >
+                  Locate
                 </Button>
               )}
             </div>

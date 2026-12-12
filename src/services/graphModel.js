@@ -241,6 +241,8 @@ export function computeEmphasis(
     nodes: null,
     incoming: new Set(),
     outgoing: new Set(),
+    incomingNodes: new Set(),
+    outgoingNodes: new Set(),
     cycleNodes: new Set(),
     cycleEdges: new Set(),
     searchMatches,
@@ -254,8 +256,14 @@ export function computeEmphasis(
 
   if (selected) {
     graph.edges.forEach((e) => {
-      if (e.target === selected && direction !== 'outgoing') res.incoming.add(e.id);
-      if (e.source === selected && direction !== 'incoming') res.outgoing.add(e.id);
+      if (e.target === selected && direction !== 'outgoing') {
+        res.incoming.add(e.id);
+        res.incomingNodes.add(e.source);
+      }
+      if (e.source === selected && direction !== 'incoming') {
+        res.outgoing.add(e.id);
+        res.outgoingNodes.add(e.target);
+      }
     });
   }
 

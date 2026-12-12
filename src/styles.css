@@ -1171,3 +1171,240 @@
     display: none;
   }
 }
+
+
+/* High-contrast node borders, neighbor highlights, and interactive canvas HUD */
+.file-node {
+  border-color: color-mix(in oklab, var(--foreground) 16%, var(--border));
+  border-left-width: 3px;
+  box-shadow: 0 2px 6px color-mix(in oklab, var(--foreground) 5%, transparent);
+  transition: opacity 0.18s, border-color 0.15s, box-shadow 0.15s, transform 0.15s, background-color 0.15s;
+}
+.file-node.entry {
+  border-left-color: var(--success);
+}
+.file-node.page,
+.file-node.service {
+  border-left-color: var(--service);
+}
+.file-node.component {
+  border-left-color: var(--component);
+}
+.file-node.utility {
+  border-left-color: var(--warning);
+}
+.file-node.configuration {
+  border-left-color: var(--muted-foreground);
+}
+.file-node:hover {
+  border-color: color-mix(in oklab, var(--foreground) 45%, var(--border));
+  box-shadow: 0 6px 16px color-mix(in oklab, var(--foreground) 9%, transparent);
+  transform: translateY(-1px);
+}
+.file-node.incoming-neighbor {
+  border-color: var(--service);
+  border-left-color: var(--service);
+  background: color-mix(in oklab, var(--service) 6%, var(--background));
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--service) 24%, transparent);
+}
+.file-node.outgoing-neighbor {
+  border-color: var(--success);
+  border-left-color: var(--success);
+  background: color-mix(in oklab, var(--success) 6%, var(--background));
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--success) 24%, transparent);
+}
+.file-node.incoming-neighbor.outgoing-neighbor {
+  border-color: var(--foreground);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--service) 30%, var(--success));
+}
+.file-node.selected {
+  border-color: var(--foreground);
+  border-left-color: var(--foreground);
+  background: color-mix(in oklab, var(--primary) 14%, var(--background));
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--primary), 0 10px 22px color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+.file-node.cycle {
+  border-color: var(--destructive);
+  border-left-color: var(--destructive);
+  background: color-mix(in oklab, var(--destructive) 5%, var(--background));
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--destructive) 25%, transparent);
+}
+.file-node.selected.cycle {
+  box-shadow: 0 0 0 3px var(--primary), 0 0 0 5px color-mix(in oklab, var(--destructive) 65%, transparent);
+}
+.file-node.search-match {
+  border-color: var(--foreground);
+  box-shadow: 0 0 0 3px var(--primary);
+}
+.file-node.dim {
+  opacity: 0.24;
+  box-shadow: none;
+}
+
+.node-folder-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0 22px;
+}
+.node-folder-row .node-folder {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.node-cycle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--destructive);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.node-rel-badge {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  line-height: 1.4;
+}
+.node-rel-badge.sel {
+  background: var(--primary);
+  color: var(--foreground);
+}
+.node-rel-badge.in {
+  background: color-mix(in oklab, var(--service) 16%, var(--background));
+  color: var(--service);
+}
+.node-rel-badge.out {
+  background: color-mix(in oklab, var(--success) 16%, var(--background));
+  color: var(--success);
+}
+.node-rel-badge.both {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+/* Enhanced DotNode borders & visibility */
+.dot-node:hover {
+  transform: scale(1.12);
+  border-color: var(--foreground);
+}
+.dot-node.incoming-neighbor {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--service) 35%, transparent);
+}
+.dot-node.outgoing-neighbor {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--success) 35%, transparent);
+}
+.dot-node.selected {
+  border-color: var(--foreground);
+  outline: 0;
+  box-shadow: 0 0 0 4px var(--primary), 0 6px 14px color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+.dot-node.selected .dot-label,
+.dot-node.incoming-neighbor .dot-label,
+.dot-node.outgoing-neighbor .dot-label,
+.dot-node.search-match .dot-label {
+  font-weight: 600;
+  border-color: var(--foreground);
+}
+.dot-node.dim .dot-label {
+  opacity: 0.25;
+}
+
+/* Enhanced ModuleNode borders */
+.module-node {
+  border-color: color-mix(in oklab, var(--foreground) 18%, var(--border));
+  box-shadow: 0 2px 6px color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+.module-node.has-selected {
+  border-color: var(--foreground);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+/* Floating Canvas Selection HUD */
+.canvas-selection-hud {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 16;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: color-mix(in oklab, var(--background) 96%, transparent);
+  border: 1px solid color-mix(in oklab, var(--foreground) 22%, var(--border));
+  border-radius: 7px;
+  padding: 5px 8px 5px 10px;
+  box-shadow: 0 8px 24px color-mix(in oklab, var(--foreground) 10%, transparent);
+  font-size: 11px;
+  max-width: calc(100% - 24px);
+}
+.hud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 1px solid var(--foreground);
+  flex-shrink: 0;
+}
+.hud-stat {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.hud-stat.in {
+  background: color-mix(in oklab, var(--service) 13%, var(--background));
+  color: var(--service);
+}
+.hud-stat.out {
+  background: color-mix(in oklab, var(--success) 13%, var(--background));
+  color: var(--success);
+}
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  color: var(--foreground);
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 500;
+}
+.hud-btn:hover {
+  background: var(--primary);
+  border-color: var(--foreground);
+}
+.hud-btn-icon {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  padding: 2px;
+  border-radius: 4px;
+}
+.hud-btn-icon:hover {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+/* Crisp React Flow Controls & Minimap frame */
+.react-flow__controls {
+  box-shadow: 0 4px 14px color-mix(in oklab, var(--foreground) 8%, transparent) !important;
+  border: 1px solid color-mix(in oklab, var(--foreground) 16%, var(--border)) !important;
+  border-radius: 7px !important;
+  overflow: hidden;
+}
+.react-flow__minimap {
+  border: 1px solid color-mix(in oklab, var(--foreground) 16%, var(--border)) !important;
+  border-radius: 7px !important;
+  box-shadow: 0 4px 14px color-mix(in oklab, var(--foreground) 8%, transparent) !important;
+}

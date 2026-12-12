@@ -49,6 +49,7 @@ export function ModuleGraph({ graph, view, expanded, onToggle, onExpandAll, onCo
           count: m.files.length,
           onToggle,
           dim,
+          hasSelected: ids.includes(view.selected),
           cycle: any('cycle'),
           ...folderStats[m.folder],
         },
